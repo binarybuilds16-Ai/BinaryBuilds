@@ -65,7 +65,11 @@ export function useDepth() {
   useEffect(() => {
     const pref = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    let scanFrame = 0;
     const active = new Set<Element>();
+    const observed = new WeakSet<Element>();
+    const selector =
+      ".art,.process,.founder,.intro,.storyText,.contactPanel,.sectionHead,.focusGroup,.roadList,.detail>div:first-child";
     const observer = new IntersectionObserver((entries) => {
       for (const e of entries)
         if (e.isIntersecting) active.add(e.target);
@@ -73,20 +77,32 @@ export function useDepth() {
       schedule();
     });
     function register() {
+      scanFrame = 0;
       for (const el of active)
         if (!el.isConnected) {
           observer.unobserve(el);
           active.delete(el);
         }
-      document
-        .querySelectorAll(
-          ".art,.process,.founder,.intro,.storyText,.contactPanel,.sectionHead,.focusGroup,.roadList,.detail>div:first-child",
-        )
-        .forEach((el) => observer.observe(el));
-      schedule();
+      let added = false;
+      document.querySelectorAll(selector).forEach((el) => {
+        if (!observed.has(el)) {
+          observed.add(el);
+          observer.observe(el);
+          added = true;
+        }
+      });
+      if (added) schedule();
+    }
+    function scheduleRegister() {
+      if (!scanFrame) scanFrame = requestAnimationFrame(register);
     }
     function draw() {
       frame = 0;
+      if (pref.matches) {
+        for (const el of active)
+          (el as HTMLElement).style.setProperty("--depth", "0");
+        return;
+      }
       const changes = Array.from(active, (el) => {
         const rect = el.getBoundingClientRect();
         return [
@@ -102,15 +118,19 @@ export function useDepth() {
         ] as const;
       });
       for (const [el, value] of changes)
-        (el as HTMLElement).style.setProperty(
-          "--depth",
-          pref.matches ? "0" : value.toFixed(3),
-        );
+        (el as HTMLElement).style.setProperty("--depth", value.toFixed(3));
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(draw);
     }
-    const tree = new MutationObserver(register);
+    const tree = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.addedNodes.length || m.removedNodes.length) {
+          scheduleRegister();
+          break;
+        }
+      }
+    });
     tree.observe(document.querySelector("main")!, {
       childList: true,
       subtree: true,
@@ -126,6 +146,7 @@ export function useDepth() {
       observer.disconnect();
       tree.disconnect();
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(scanFrame);
       window.removeEventListener("scroll", scroll);
       window.removeEventListener("resize", schedule);
       pref.removeEventListener("change", schedule);

@@ -117,8 +117,8 @@ export function createModel(gl: WebGL2RenderingContext) {
       depth: 50,
       bevelSize: 2.3,
       bevelThickness: 3,
-      bevelSegments: 7,
-      curveSegments: 32,
+      bevelSegments: 4,
+      curveSegments: 20,
     });
     geo.translate(-140.5, 145, -25);
     const vao = gl.createVertexArray();

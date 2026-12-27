@@ -25,8 +25,10 @@ const keys = [
 ];
 const format = (value: string) => {
   if (value.includes("e") || value === "Error") return value;
-  const [whole, fraction] = value.split(".");
+  const neg = value.startsWith("-");
+  const [whole, fraction] = (neg ? value.slice(1) : value).split(".");
   return (
+    (neg ? "-" : "") +
     Number(whole).toLocaleString("en-US") +
     (fraction === undefined ? "" : "." + fraction)
   );

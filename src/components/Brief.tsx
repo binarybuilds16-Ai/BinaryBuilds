@@ -98,6 +98,7 @@ export function Draft() {
           ideas into a clear project brief.
         </p>
         <button
+          type="button"
           className="switchMode"
           onClick={() => {
             setQuick(!quick);

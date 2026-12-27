@@ -206,7 +206,7 @@ test("mobile 3D browsing and product details", async ({ page }) => {
 
 for (const mobile of [false, true]) {
   test(
-    "FlowCalc transition and reusable history " +
+    "App building scrollytelling sequence " +
       (mobile ? "mobile reduced motion" : "desktop"),
     async ({ page }) => {
       await page.setViewportSize(
@@ -218,52 +218,65 @@ for (const mobile of [false, true]) {
       });
       await page.goto("/");
       const stage = page.locator(".sequence .hero");
-      if (!mobile) {
-        await page.evaluate(() =>
+      const scrollToRatio = async (ratio: number) => {
+        await page.evaluate((r) => {
+          const seq = document.querySelector<HTMLElement>(".sequence")!;
+          const hero = document.querySelector<HTMLElement>(".hero")!;
+          const top =
+            seq.offsetTop - parseFloat(getComputedStyle(hero).top || "0");
           window.scrollTo({
             behavior: "instant",
-            top:
-              (document.querySelector<HTMLElement>(".sequence")!.offsetHeight -
-                document.querySelector<HTMLElement>(".hero")!.offsetHeight) *
-              0.485,
-          }),
-        );
+            top: top + (seq.offsetHeight - hero.offsetHeight) * r,
+          });
+        }, ratio);
+      };
+
+      if (!mobile) {
+        await scrollToRatio(0.265);
         await expect(stage).toHaveCSS("--edge", "1");
         expect((await stage.boundingBox())!.y).toBeCloseTo(80, 0);
-        await page.evaluate(() =>
-          window.scrollTo({ behavior: "instant", top: 828 }),
-        );
-      } else await page.locator(".sceneStep").click();
-      const demo = page.getByRole("group", {
-        name: "FlowCalc concept calculator",
-      });
-      await expect(demo).toBeInViewport({ ratio: 0.95 });
-      const press = async (...keys: string[]) => {
-        for (const key of keys)
-          await demo.getByRole("button", { name: key, exact: true }).click();
-      };
-      await press("AC", "7", "×", "8", "=");
-      await expect(demo.locator("output")).toHaveText("56");
-      await press("AC", "Show history");
-      await demo.locator(".memory button").first().click();
-      await expect(demo.locator("output")).toHaveText("56");
-      await press("÷", "0", "=");
-      await expect(demo.locator("output")).toHaveText("Error");
-      await press("Show history", "Clear history");
-      await expect(demo.getByText("No calculations yet.")).toBeVisible();
+        await scrollToRatio(0.38);
+      } else {
+        await page.locator(".sceneStep").click();
+      }
+
+      await expect(
+        page.getByRole("heading", { name: "We build apps." }),
+      ).toBeVisible();
+      await expect(page.locator(".builderFrame")).not.toHaveAttribute(
+        "inert",
+        "",
+      );
+
+      if (!mobile) await scrollToRatio(0.67);
+      else await page.locator(".sceneStep").click();
+      await expect(
+        page.getByRole("heading", { name: "Built to ship." }),
+      ).toBeVisible();
+
+      if (!mobile) await scrollToRatio(0.92);
+      else await page.locator(".sceneStep").click();
+      await expect(
+        page.getByRole("heading", { name: "Pick your build." }),
+      ).toBeVisible();
+
+      await page.getByRole("button", { name: "AI Platforms" }).click();
+      await expect(page.locator(".builderHeroCard h3")).toHaveText(
+        "Practical language & workflow tools",
+      );
+
       await page.getByRole("button", { name: "Back to studio" }).click();
       await expect(stage).toHaveCSS("--logo", "1");
-      await expect(page.locator(".phoneFrame")).toHaveAttribute("inert", "");
+      await expect(page.locator(".builderFrame")).toHaveAttribute("inert", "");
       await expect(stage).toHaveCSS("--device", "0");
       await expect
         .poll(() => page.evaluate(() => window.scrollY))
         .toBeLessThan(3);
+
       await page.locator(".sceneStep").click();
-      await expect(stage).toHaveCSS("--phoneAngle", "0deg");
-      await page
-        .getByRole("link", { name: "All products", exact: true })
-        .click();
-      await expect(page.locator("#portfolio")).toBeInViewport();
+      await expect(
+        page.getByRole("heading", { name: "We build apps." }),
+      ).toBeVisible();
     },
   );
 }

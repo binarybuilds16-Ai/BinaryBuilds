@@ -196,15 +196,33 @@ export function PageEffects() {
         : studio),
     });
     document.head.append(schema);
-    const target = document.getElementById(hash.slice(1));
+    const id = hash.slice(1);
+    const target = id ? document.getElementById(id) : null;
+    let hashObserver: MutationObserver | undefined;
     if (target) {
       target.focus({ preventScroll: true });
       target.scrollIntoView();
+    } else if (id) {
+      const main = document.querySelector("main");
+      if (main) {
+        hashObserver = new MutationObserver(() => {
+          const late = document.getElementById(id);
+          if (late) {
+            hashObserver?.disconnect();
+            late.focus({ preventScroll: true });
+            late.scrollIntoView();
+          }
+        });
+        hashObserver.observe(main, { childList: true, subtree: true });
+      }
     } else {
       window.scrollTo({ top: 0, behavior: "instant" });
       document.querySelector("main")?.focus({ preventScroll: true });
     }
-    return () => schema.remove();
+    return () => {
+      hashObserver?.disconnect();
+      schema.remove();
+    };
   }, [pathname, key, hash]);
   return null;
 }

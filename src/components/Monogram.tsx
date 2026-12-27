@@ -32,6 +32,12 @@ export function Monogram({
       }
       const { createModel } = await import("./model");
       if (disposed) return;
+      const win = window as Window & {
+        scheduler?: { yield?: () => Promise<void> };
+      };
+      if (win.scheduler?.yield) await win.scheduler.yield();
+      else await new Promise((r) => requestAnimationFrame(r));
+      if (disposed) return;
       const gl = element.getContext("webgl2", {
         antialias: true,
         alpha: true,
@@ -48,10 +54,12 @@ export function Monogram({
         x = 0,
         y = 0,
         frame = 0,
-        visible = true;
+        visible = true,
+        inView = true;
       const startTime = performance.now();
       function schedule() {
-        if (!frame && visible) frame = requestAnimationFrame(render);
+        if (!frame && visible && inView && !document.hidden)
+          frame = requestAnimationFrame(render);
       }
       function render(time: number) {
         frame = 0;
@@ -85,9 +93,12 @@ export function Monogram({
         if (visible) schedule();
       };
       function resize() {
-        element.width = element.height = Math.min(
-          1440,
-          Math.round(element.clientWidth * Math.min(2, devicePixelRatio)),
+        element.width = element.height = Math.max(
+          1,
+          Math.min(
+            1440,
+            Math.round(element.clientWidth * Math.min(2, devicePixelRatio)),
+          ),
         );
         renderScene();
       }
@@ -126,6 +137,23 @@ export function Monogram({
       });
       const size = new ResizeObserver(resize);
       size.observe(element);
+      const visibility = new IntersectionObserver((entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+        if (inView) schedule();
+        else if (frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
+      });
+      visibility.observe(element);
+      function onVisChange() {
+        if (!document.hidden) schedule();
+        else if (frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
+      }
+      document.addEventListener("visibilitychange", onVisChange);
       element.onpointerdown = down;
       element.onpointermove = move;
       element.onlostpointercapture = reset;
@@ -138,6 +166,8 @@ export function Monogram({
         cancelAnimationFrame(frame);
         size.disconnect();
         theme.disconnect();
+        visibility.disconnect();
+        document.removeEventListener("visibilitychange", onVisChange);
 
         motion.removeEventListener("change", reset);
         model.dispose();
@@ -166,6 +196,7 @@ export function Monogram({
       <canvas ref={canvas} aria-hidden="true" />
       {ready && (
         <button
+          type="button"
           className="rotate"
           aria-label="Rotate the 3D logo"
           onClick={() => spin.current()}

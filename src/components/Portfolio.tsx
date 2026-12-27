@@ -1,6 +1,6 @@
 import { Depth } from "./Depth";
 import { Terrain } from "./Terrain";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -21,14 +21,25 @@ export function Picture({
   src,
   alt = "",
   fallback,
+  eager = false,
 }: {
   src?: string;
   alt?: string;
   fallback: React.ReactNode;
+  eager?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
   return src && !failed ? (
-    <img loading="lazy" alt={alt} src={src} onError={() => setFailed(true)} />
+    <img
+      key={src}
+      loading={eager ? "eager" : "lazy"}
+      alt={alt}
+      src={src}
+      onError={() => setFailed(true)}
+    />
   ) : (
     fallback
   );

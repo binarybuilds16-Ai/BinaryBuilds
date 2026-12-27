@@ -502,22 +502,34 @@ nav {
 }
 .voxel i:nth-child(2) {
   transform: rotateY(90deg) translateZ(0.5em);
-  filter: brightness(0.66);
+  background: linear-gradient(145deg, #3759a8, #0f329b);
+}
+.voxel:nth-child(4n) i:nth-child(2) {
+  background: linear-gradient(125deg, #a4a6a8, #606f8b);
 }
 .voxel i:nth-child(3) {
   transform: rotateY(180deg) translateZ(0.5em);
 }
 .voxel i:nth-child(4) {
   transform: rotateY(-90deg) translateZ(0.5em);
-  filter: brightness(0.69);
+  background: linear-gradient(145deg, #3a5daf, #1034a2);
+}
+.voxel:nth-child(4n) i:nth-child(4) {
+  background: linear-gradient(125deg, #acadaf, #647492);
 }
 .voxel i:nth-child(5) {
   transform: rotateX(90deg) translateZ(0.5em);
-  filter: brightness(1.38);
+  background: linear-gradient(145deg, #74baff, #2068ff);
+}
+.voxel:nth-child(4n) i:nth-child(5) {
+  background: linear-gradient(125deg, #ffffff, #c8e7ff);
 }
 .voxel i:nth-child(6) {
   transform: rotateX(-90deg) translateZ(0.5em);
-  filter: brightness(0.58);
+  background: linear-gradient(145deg, #314e94, #0d2c88);
+}
+.voxel:nth-child(4n) i:nth-child(6) {
+  background: linear-gradient(125deg, #909294, #54617a);
 }
 .roadList .row {
   justify-content: flex-start;
