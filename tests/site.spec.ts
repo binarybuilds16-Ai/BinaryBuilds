@@ -151,9 +151,9 @@ test("3D gallery, supplied marks, studio interactions and fonts", async ({
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   for (const [selector, font] of [
-    ["h1", "Fraunces"],
-    ["body", "Plus Jakarta Sans"],
-    [".eyebrow", "IBM Plex Mono"],
+    ["h1", "Newsreader"],
+    ["body", "Inter"],
+    [".eyebrow", "JetBrains Mono"],
   ]) {
     expect(
       await page

@@ -81,6 +81,7 @@ export function Header() {
   ));
   return (
     <header>
+      <div className="scrollProgress" aria-hidden="true" />
       <div className="wrap bar flex items-center justify-between">
         <Brand />
         <nav className="desktop flex items-center" aria-label="Main">

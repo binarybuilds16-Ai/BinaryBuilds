@@ -806,4 +806,95 @@ nav {
   .art .concept .orbit {
     transition: transform 0.32s ease-out;
   }
+
+  /* Tactile micro & icon animations */
+  .icon svg,
+  .switcher button svg,
+  .modelControls button svg,
+  .disciplines summary svg:first-child,
+  .buildPills button svg,
+  .future svg,
+  .layerIcon {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .icon:hover svg {
+    transform: rotate(22deg) scale(1.08);
+  }
+  .viewerInfo .icon:hover svg {
+    transform: scale(1.12);
+  }
+  .switcher button:hover svg {
+    transform: scale(1.1);
+  }
+  .modelControls button:hover svg {
+    transform: translateY(-2px) scale(1.06);
+  }
+  .modelControls button:last-child:hover svg {
+    transform: rotate(-90deg) scale(1.06);
+  }
+  .disciplines summary:hover svg:first-child,
+  .disciplines details[open] summary svg:first-child {
+    transform: scale(1.15) rotate(-6deg);
+  }
+  .buildPills button:hover svg,
+  .buildPills button[aria-pressed="true"] svg {
+    transform: scale(1.12);
+  }
+  .future:hover svg:first-child {
+    transform: rotate(90deg);
+  }
+  .future:hover svg:last-child {
+    transform: translateX(5px);
+  }
+
+  /* Top scroll progress hairline */
+  @supports (animation-timeline: scroll()) {
+    .scrollProgress {
+      position: fixed;
+      inset: 0 0 auto;
+      height: 2px;
+      z-index: 30;
+      pointer-events: none;
+      background: linear-gradient(90deg, var(--blue), #60a5fa);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      animation: scrollBar auto linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes scrollBar {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  /* Full-site scroll-driven reveal animations */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .sectionHead,
+    .disciplines details,
+    .processPanel,
+    .roadList .row,
+    .storyText p,
+    .contactPanel,
+    .future,
+    .detail .inspector,
+    .briefPanel {
+      animation: revealUp auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 42%;
+    }
+    @keyframes revealUp {
+      from {
+        opacity: 0.25;
+        transform: translateY(20px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
 }
