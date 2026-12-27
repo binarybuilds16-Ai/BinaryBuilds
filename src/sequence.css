@@ -1,0 +1,497 @@
+/* One sticky viewport. The extra height is native scroll travel. */
+.sequence {
+  --run: 92svh;
+  position: relative;
+  background: var(--bg);
+}
+.sequence::after {
+  content: "";
+  display: block;
+  height: var(--run);
+}
+.sequence .hero {
+  --leave: 0;
+  --arrive: 0;
+  --logo: 1;
+  --device: 0;
+  --edge: 0;
+  --phoneAngle: 90deg;
+  --roll: 0deg;
+  --hint: 1;
+  --markScale: 1;
+  position: sticky;
+  top: var(--nav);
+  background: radial-gradient(
+    ellipse 43% 65% at 75% 55%,
+    #2563ff16,
+    transparent
+  );
+}
+.sequence .heroInside {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  min-height: clamp(560px, calc(100svh - var(--nav) - 1px), 860px);
+  align-items: center;
+  padding-block: 36px 60px;
+}
+.captions {
+  display: grid;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+.captions > div {
+  grid-area: 1/1;
+  align-self: center;
+  padding: 0;
+}
+.captions > div[inert] {
+  pointer-events: none;
+}
+.captions .heroText {
+  opacity: calc(1 - var(--leave));
+  transform: translateY(calc(-58px * var(--leave)));
+}
+.flowCopy {
+  opacity: var(--arrive);
+  transform: translateY(calc(55px * (1 - var(--arrive))));
+}
+.flowCopy h2 {
+  font-size: clamp(62px, 7.5vw, 116px);
+  line-height: 1;
+}
+.sequence .hero .eyebrow:before {
+  display: none;
+}
+.sequence .hero .eyebrow {
+  margin-bottom: 26px;
+  letter-spacing: 0.12em;
+}
+.sequence .hero .flowCopy .eyebrow {
+  color: var(--blue);
+}
+.sequence .hero h1 {
+  font-weight: 455;
+  letter-spacing: -0.029em;
+  font-size: min(7.7vw, 114px);
+}
+.scene {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 1;
+  width: min(100%, calc(100svh - 166px));
+  min-width: min(100%, 468px);
+  justify-self: center;
+}
+.scene:after {
+  content: "";
+  position: absolute;
+  inset: 91% 17% 1%;
+  z-index: -2;
+  background: radial-gradient(closest-side, rgba(0, 3, 12, 0.42), transparent);
+  filter: blur(9px);
+  scale: calc(1 - 0.34 * var(--device));
+  pointer-events: none;
+}
+.scene .markFrame,
+.scene .monogram,
+.phoneFrame,
+.deviceSlot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  translate: none;
+  margin: 0;
+}
+.scene .monogram:after {
+  display: none;
+}
+.markFrame {
+  opacity: var(--logo);
+}
+.scene .modelFallback {
+  scale: var(--markScale) 1;
+}
+.scene .rotate {
+  bottom: -10px;
+  opacity: var(--hint);
+  padding: 12px;
+}
+.sceneStep {
+  position: absolute;
+  left: 0;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--muted);
+  padding: 10px 0;
+}
+.sceneStep svg {
+  height: 17px;
+  width: 17px;
+  transition: transform 0.2s;
+}
+.sceneStep:hover {
+  color: var(--blue);
+}
+.sceneStep:hover svg {
+  transform: translateY(3px);
+}
+.sceneStep.backStep:hover svg {
+  transform: translateY(-3px);
+}
+.sceneStep:focus-visible {
+  opacity: 1;
+}
+.phoneFrame {
+  opacity: var(--device);
+  pointer-events: none;
+}
+.phoneFrame:not([inert]) .screen {
+  pointer-events: auto;
+}
+.deviceSlot {
+  perspective: 200cqi;
+}
+.device {
+  position: absolute;
+  inset: 9% 29%;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--roll)) rotateY(var(--phoneAngle));
+  border-radius: 6.2cqi;
+}
+.device:before,
+.device:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0936a6;
+  border-radius: inherit;
+  box-shadow: inset 0 0 1cqi #98c1ff;
+}
+.device:before {
+  transform: translateZ(-1.65cqi);
+}
+.device:after {
+  transform: translateZ(0.45cqi);
+}
+.rail,
+.blueEdge {
+  position: absolute;
+  background: linear-gradient(
+    90deg,
+    #0c2b91 0%,
+    #5289ff 11%,
+    #124ceb 27%,
+    #357bff 66%,
+    #b7d9ff 94%,
+    #2043a5
+  );
+  border-radius: 1.3cqi;
+  box-shadow:
+    inset 0 0 0.35cqi #c0ddff72,
+    0 0 4cqi #2563ff3d;
+}
+.rail {
+  width: 3.5cqi;
+  left: -1.75cqi;
+  top: 4%;
+  height: 92%;
+  transform: rotateY(-90deg);
+}
+.rail i {
+  position: absolute;
+  top: 16%;
+  width: 0.88cqi;
+  left: 1.35cqi;
+  height: 7%;
+  border-radius: 0.7cqi;
+  background: #1859eb;
+  box-shadow:
+    inset 0 0 0.26cqi #091748,
+    1px 1px 0.1cqi #fff;
+}
+.rail i + i {
+  top: 25%;
+}
+.blueEdge {
+  z-index: 2;
+  pointer-events: none;
+  inset: 10% 48.25%;
+  opacity: var(--edge);
+  box-shadow: 0 0 8cqi #2563ff65;
+}
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  transform: translateZ(1.75cqi);
+  backface-visibility: hidden;
+  background: linear-gradient(155deg, #192337 0%, #090d16 53%, #070912);
+  border-radius: inherit;
+  border: 0.7cqi solid #080b14;
+  box-shadow:
+    0 0 0 0.29cqi #649bff,
+    0 0 0 0.48cqi #2245ae,
+    inset 0 0.3cqi 0.6cqi #ffffff14,
+    0 5cqi 9cqi -4cqi #0a2f913d;
+  padding: 1.7cqi 2cqi 1.3cqi;
+  color: #fff;
+}
+.screenTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 2cqi;
+  letter-spacing: -0.04em;
+  position: relative;
+}
+.screenTop > i {
+  position: absolute;
+  left: 36%;
+  width: 28%;
+  height: 2.7cqi;
+  background: #03050a;
+  border-radius: 3cqi;
+}
+.screenTop button {
+  width: 6cqi;
+  height: 6cqi;
+  display: grid;
+  place-items: center;
+  color: #9dc4ff;
+}
+.screenTop button svg {
+  width: 3.2cqi;
+  height: 3.2cqi;
+}
+.screen button:focus-visible {
+  outline-color: #9ecbff;
+  outline-offset: 0.15cqi;
+}
+.readout {
+  text-align: right;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  margin: 0 0.7cqi 2cqi;
+  line-height: 1.2;
+}
+.readout small {
+  font: 500 2.4cqi var(--font-mono);
+  overflow-wrap: anywhere;
+  color: #aec1e1;
+}
+.readout output {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.06em;
+  font-weight: 480;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5cqi;
+  grid-auto-rows: 8cqi;
+}
+.keys button {
+  border-radius: 5cqi;
+  background: #202737;
+  font-size: 3.15cqi;
+  font-weight: 550;
+  transition:
+    transform 0.12s,
+    background 0.15s;
+}
+.keys button:nth-child(-n + 3) {
+  background: #3b4862;
+}
+.keys .operator {
+  background: #2058ef;
+}
+.keys button:nth-last-child(3) {
+  grid-column: span 2;
+}
+.keys button:hover {
+  background: #405378;
+}
+.keys .operator:hover {
+  background: #4471f2;
+}
+.keys button:active {
+  transform: scale(0.89);
+  background: #648cfd;
+}
+.homeBar {
+  width: 29%;
+  height: 0.55cqi;
+  background: #f4f7ff;
+  border-radius: 1cqi;
+  margin: 2cqi auto 0;
+}
+.memory {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1cqi;
+  margin-top: 2cqi;
+}
+.memory h3 {
+  font-size: 5cqi;
+}
+.memory button {
+  width: 100%;
+  display: block;
+  padding: 1.65cqi 0.4cqi;
+  text-align: right;
+  border-bottom: 1px solid #ffffff24;
+  font-weight: 550;
+  font-size: 3.5cqi;
+}
+.memory span {
+  display: block;
+  color: #cbd5e1;
+  font: 500 2.4cqi var(--font-mono);
+}
+.memory button:last-child,
+.screen .memory p {
+  font-size: 2.65cqi;
+  color: #99c1ff;
+  margin: 1cqi 0;
+  max-width: none;
+}
+.memory button:hover {
+  color: #91bcff;
+}
+@media (max-width: 1000px) and (min-width: 741px) {
+  .sequence .heroInside {
+    grid-template-columns: 52% 48%;
+  }
+  .sequence .hero h1 {
+    font-size: 7.8vw;
+  }
+  .captions .action {
+    font-size: 12px;
+    padding-inline: 12px;
+  }
+  .captions .actions {
+    gap: 3px;
+  }
+}
+@media (max-width: 740px) {
+  .sequence {
+    --run: 72svh;
+  }
+  .sequence .hero {
+    background: radial-gradient(
+      ellipse 72% 32% at 50% 72%,
+      #2563ff16,
+      transparent
+    );
+  }
+  .sequence .heroInside {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    min-height: calc(100svh - var(--nav) - 1px);
+    padding-block: 28px 52px;
+  }
+  .sequence .hero h1,
+  .flowCopy h2 {
+    font-size: min(14.6vw, 80px);
+  }
+  .sequence .hero .eyebrow {
+    margin-bottom: 15px;
+  }
+  .scene {
+    width: clamp(336px, calc(100svh - 415px), 488px);
+    max-width: 122%;
+    min-width: 0;
+    align-self: center;
+    margin-block: -1.5% -3%;
+  }
+  .sequence .hero p {
+    margin-top: 14px;
+    font-size: 15px;
+    max-width: 44ch;
+  }
+  .sequence .actions {
+    margin-top: 19px;
+    gap: 6px;
+  }
+  .sequence .actions .action {
+    flex: initial;
+    font-size: 12px;
+    padding-inline: 12px;
+  }
+  .sceneStep,
+  .scene .rotate {
+    font-size: 11px;
+    bottom: 5px;
+  }
+  .scene .rotate {
+    bottom: -29px;
+    left: auto;
+    right: 9%;
+    transform: none;
+  }
+  .scene .rotate svg {
+    width: 14px;
+  }
+}
+@media (max-width: 374px) {
+  .sequence .actions {
+    display: flex;
+  }
+  .sequence .actions .action {
+    padding: 9px 6px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .sequence .hero p {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sequence {
+    --run: 42svh;
+  }
+}
+/* Remove the chassis behind the nearly flat screen to avoid compositor seams. */
+.phoneFrame:not([inert]) .device::before,
+.phoneFrame:not([inert]) .device::after,
+.phoneFrame:not([inert]) .rail {
+  display: none;
+}
+.sceneStep,
+.sceneStep.backStep {
+  opacity: 1;
+}
+@media (max-width: 740px) and (max-height: 750px) {
+  .sequence .heroInside {
+    padding-block: 12px 40px;
+  }
+  .sequence .hero h1,
+  .flowCopy h2 {
+    font-size: min(10vw, 54px);
+  }
+  .sequence .hero p {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .sequence .actions {
+    margin-top: 10px;
+  }
+  .scene {
+    width: clamp(297px, calc(100svh - 310px), 380px);
+  }
+}

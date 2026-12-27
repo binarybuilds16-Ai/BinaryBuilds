@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Binary Builds | Independent Technology Studio</title>
+    <meta
+      name="description"
+      content="Explore Binary Builds, an independent technology studio creating software, AI platforms, mobile applications and games."
+    />
+    <meta
+      property="og:title"
+      content="Binary Builds | Independent Technology Studio"
+    />
+    <meta property="og:description" content="Think. Build. Evolve" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Binary Builds" />
+    <link rel="icon" href="/brand/icon.svg" />
+    <script>
+      try {
+        const saved = localStorage.getItem("bb-theme");
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
