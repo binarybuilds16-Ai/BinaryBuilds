@@ -58,6 +58,6 @@ The migration workflow is documented. No external project, upload or deployment 
 
 ## Hosting
 
-The repository name is `binarbuilds`. The brand remains Binary Builds. Import the root of the main branch. Use Node 24, npm ci, npm run build and the dist directory. Vercel and Netlify configuration files provide client-side routing. Cloudflare Pages can serve the same dist directory using its default SPA fallback. Verify direct links to /products/flowcalc and /contact after deployment. Set VITE_SITE_URL to the verified canonical origin before indexing. Keep secondary previews private.
+The GitHub repository is `binarybuilds16-Ai/BinaryBuilds`. The Vercel project is `binarbuilds`. The brand remains Binary Builds. Import the root of the main branch. Use Node 24, npm ci, npm run build and the dist directory. Vercel and Netlify configuration files provide client-side routing. Cloudflare Pages can serve the same dist directory using its default SPA fallback. Verify direct links to /products/flowcalc and /contact after deployment. Set VITE_SITE_URL to the verified canonical origin before indexing. Keep secondary previews private.
 
 Provider configuration files do not provision services. The site does not require a Supabase project. Keep the corporate site separate from product databases. Never put service credentials in VITE variables.
